@@ -1,4 +1,4 @@
-def call() {
-    echo 'Running unit tests using Maven'
-    sh 'mvn test'
+def call(String testGoals = 'test') {
+    echo "Running application tests using Maven: ${testGoals}"
+    sh "mvn ${testGoals}"
 }

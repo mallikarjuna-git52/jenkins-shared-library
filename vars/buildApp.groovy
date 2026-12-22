@@ -1,4 +1,4 @@
-def call() {
-    echo 'Building Java application using Maven'
-    sh 'mvn clean compile'
+def call(String mavenGoals = 'clean compile') {
+    echo "Building Java application using Maven: ${mavenGoals}"
+    sh "mvn ${mavenGoals}"
 }
