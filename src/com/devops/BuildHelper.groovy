@@ -1,6 +1,6 @@
 package com.devops
 
-class BuildHelper {
+class BuildHelper implements Serializable {
 
     String getAppName() {
         return "maven-practice"
