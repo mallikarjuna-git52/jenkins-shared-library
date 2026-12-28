@@ -27,7 +27,7 @@ jenkins-shared-library/
 
 - `buildApp()` – Builds the Maven application.
 - `testApp()` – Executes Maven tests.
-- `deployApp()` – Handles deployment with environment validation.
+- `deployApp()` – Validates deployment environments and deploys the application JAR.
 - `loadAppConfig()` – Loads application configuration from a JSON resource.
 
 ### 2. Groovy Classes
@@ -42,30 +42,31 @@ jenkins-shared-library/
 - Stored application configuration outside the Jenkinsfile.
 - Used Jenkins `libraryResource()` to load the JSON resource.
 - Used Groovy `JsonSlurper` to parse the JSON configuration.
+- Configured application name, version, environment, Java version, and Maven version.
 
-## Day 14 – December 24, 2026: Jenkins Shared Library Resources
+### 4. Actual Application Deployment
 
-1. Created `resources/com/devops/app-config.json`.
-2. Added application details:
-   - Application Name: `maven-practice`
-   - Application Version: `1.0`
-   - Environment: `DEV`
-   - Java Version: `21`
-   - Maven Version: `3.8.7`
-3. Created `vars/loadAppConfig.groovy`.
-4. Used `libraryResource()` to load the JSON configuration.
-5. Parsed the JSON using `JsonSlurper`.
-6. Integrated `loadAppConfig()` into the main Jenkins pipeline.
-7. Validated the implementation through Jenkins build #45.
+- Implemented environment validation for DEV, QA, and PROD.
+- Defined the deployment directory: `/home/user/apps/maven-practice`.
+- Used `mkdir -p` to create the deployment directory.
+- Used `cp` to copy the executable Maven JAR from the Jenkins workspace.
+- Implemented `set -e` for command failure handling.
+- Used `ls -lh` to verify the deployed artifact.
+- Added a deployment success message.
+- Integrated the deployment function into the main Jenkins pipeline.
+- Verified actual deployment through Jenkins build #53.
+- Confirmed the deployed JAR executes successfully.
 
-### Validation Result
+## Deployment Process
 
-- Shared Library loaded successfully.
-- Application configuration loaded successfully.
-- Maven build successful.
-- All 3 unit tests passed.
-- DEV deployment successful.
-- Jenkins pipeline result: **SUCCESS**.
+1. Jenkins pipeline builds the Maven application.
+2. Unit tests are executed.
+3. Maven packages the application into an executable JAR.
+4. Build artifacts are transferred using Jenkins Stash and Unstash.
+5. Artifacts are archived with fingerprinting.
+6. The shared library deployment function validates the selected environment.
+7. The executable JAR is copied to the deployment directory.
+8. The deployed artifact is verified.
 
 ## Jenkins Configuration
 
