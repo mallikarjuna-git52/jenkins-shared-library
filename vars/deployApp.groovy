@@ -8,5 +8,17 @@ def call(String environment) {
 
     echo "Deploying application to ${environment}"
 
-    sh 'echo "Deployment completed successfully!"'
+    def deployDirectory = "/home/user/apps/maven-practice"
+
+    sh """
+        set -e
+
+        mkdir -p ${deployDirectory}
+
+        cp target/maven-practice-1.0-SNAPSHOT.jar ${deployDirectory}/
+
+        echo "Application deployed successfully!"
+
+        ls -lh ${deployDirectory}/
+    """
 }
